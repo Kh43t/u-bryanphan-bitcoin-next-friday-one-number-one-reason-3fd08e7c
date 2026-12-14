@@ -1,23 +1,26 @@
 // Bitcoin Next Friday: One Number, One Reason
 // Entry program: writes exactly one price-call line to /output/entry.txt.
 //
-// The call, priced on Sunday 13 Dec 2026 with spot near $48,200:
-//   - Friday 18 Dec 2026 carries roughly $1.5B of expiring BTC options
-//     on Deribit, the largest venue for crypto options open interest.
-//   - That expiry's max pain sits at the $51,000 strike, about 6% above
-//     spot, with calls outweighing puts (put/call open interest ~0.76).
-//   - As expiry nears, dealer delta-hedging flows tend to pull spot
-//     toward the strike where the most contracts expire worthless.
-//   - The forecast therefore lands just under the pin: $50,840, close
-//     enough to respect the magnet, far enough to stay a real print
-//     rather than a round-number guess.
+// The call, repriced on Monday 14 Dec 2026 with spot near $47,600
+// after round 1 ranked the first version 145 of 5,250:
+//   - Friday 18 Dec 2026 settles about $2.45B of BTC options across
+//     Deribit, OKX, Bybit and Binance at 08:00 UTC that morning.
+//   - Max pain for that expiry is $51,000 on every major venue, and
+//     calls still outweigh puts (put/call open interest near 0.82).
+//   - The largest near-the-money stack is the $52,000 call wall,
+//     roughly 2,370 BTC of open interest: dealer hedging against it
+//     sells strength above the pin and caps any squeeze.
+//   - Spot therefore grinds toward the pin but stalls under the wall,
+//     settling at $50,760 rather than on the round strike itself.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const forecastUsd = 50840;
-const expiryLabel = "Dec 18";
-const optionsNotional = "$1.5B";
+const forecastUsd = 50760;
+const expiryLabel = "Fri Dec 18";
+const optionsNotional = "$2.45B";
 const maxPainUsd = 51000;
+const callWallBtc = "2,370 BTC";
+const callWallUsd = 52000;
 
 function formatUsd(value: number): string {
   return "$" + value.toLocaleString("en-US");
@@ -25,10 +28,11 @@ function formatUsd(value: number): string {
 
 function buildLine(): string {
   const parts = [
-    `BTC ${formatUsd(forecastUsd)} next Friday:`,
-    `${optionsNotional} in ${expiryLabel} options expire`,
+    `BTC ${formatUsd(forecastUsd)} on ${expiryLabel}:`,
+    `${optionsNotional} in options expire`,
     `with max pain at ${formatUsd(maxPainUsd)},`,
-    "and dealer hedging pulls spot toward that pin.",
+    `while the ${callWallBtc} call wall at ${formatUsd(callWallUsd)}`,
+    "caps any squeeze.",
   ];
   return parts.join(" ");
 }

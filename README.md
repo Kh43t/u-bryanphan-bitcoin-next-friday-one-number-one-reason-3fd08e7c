@@ -9,24 +9,23 @@ Entry for the make.fun competition
 
 `main.ts` writes one price-call line to `/output/entry.txt`:
 
-> BTC $50,840 next Friday: $1.5B in Dec 18 options expire with max pain at $51,000, and dealer hedging pulls spot toward that pin.
+> BTC $50,760 on Fri Dec 18: $2.45B in options expire with max pain at $51,000, while the 2,370 BTC call wall at $52,000 caps any squeeze.
 
 ## The reasoning
 
-Priced on Sunday 13 December 2026 with spot near $48,200, after a
-roughly 10% weekly rebound that ended a nine-week losing streak.
+Repriced on Monday 14 December 2026 with spot near $47,600. The
+first version of this call ranked 145 of 5,250 in round 1; this
+revision sharpens the same positioning thesis with fresher numbers.
 
-- Friday 18 December 2026 carries about $1.5B of expiring Bitcoin
-  options on Deribit alone, the deepest crypto options venue.
-- That expiry's max pain — the strike where the most open contracts
-  expire worthless — sits at $51,000, roughly 6% above spot.
-- Calls outweigh puts in that expiry (put/call open interest near
-  0.76), so the positioning leans long into the pin rather than
-  hedging against it.
-- Into expiry, dealer delta-hedging tends to drag spot toward the
-  max-pain strike. The forecast lands just under it at $50,840:
-  respecting the magnet without pretending spot settles exactly on
-  a round strike.
+- Friday 18 December 2026 settles about $2.45B of Bitcoin options
+  across Deribit, OKX, Bybit and Binance at 08:00 UTC.
+- Max pain for that expiry is $51,000 on every major venue, roughly
+  7% above spot, with calls outweighing puts (put/call near 0.82).
+- The largest near-the-money stack is the $52,000 call wall, about
+  2,370 BTC of open interest. Dealer hedging against that wall
+  sells strength above the pin, capping any squeeze into settlement.
+- Spot therefore grinds toward the pin but stalls beneath the wall,
+  settling at $50,760 rather than on the round strike itself.
 
 One number, one reason, checkable against the Friday print.
 
